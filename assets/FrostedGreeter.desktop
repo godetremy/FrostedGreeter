@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Frosted Greeter
+Comment=An elegant LightDM Greeter
+Exec=/usr/local/bin/FrostedGreeter
+Type=Application
+NoDisplay=true
+X-LightDM-DesktopName=Frosted Greeter
