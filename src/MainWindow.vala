@@ -1,6 +1,10 @@
 [GtkTemplate (ui = "/ui/MainWindow.ui")]
 public class MainWindow : Gtk.ApplicationWindow {
     private Gdk.Rectangle       monitor_geometry;
+    private Configuration		config;
+
+    [GtkChild]
+	unowned Gtk.Picture			background;
 
     public MainWindow (Gtk.Application app) {
 		Object(application: app);
@@ -14,6 +18,10 @@ public class MainWindow : Gtk.ApplicationWindow {
 		}
 
 		set_default_size (this.monitor_geometry.width, this.monitor_geometry.height);
+
+		this.config = new Configuration();
+
+		background.set_filename (config.get_background());
 	}
 
 	private Gdk.Rectangle get_default_monitor_geometry() throws MonitorError {

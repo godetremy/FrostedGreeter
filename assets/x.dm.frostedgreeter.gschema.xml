@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+	<schema id="x.dm.frostedgreeter"path="/x/dm/frostedgreeter/">
+		<key name="background" type="s">
+			<default>'/usr/share/backgrounds/default.jpg'</default>
+		</key>
+	</schema>
+</schemalist>

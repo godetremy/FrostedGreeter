@@ -1,10 +1,21 @@
 using Gtk 4.0;
 
 template $MainWindow: ApplicationWindow {
-  default-width: 800;
-  default-height: 600;
+	default-width: 800;
+	default-height: 600;
 
-  Label {
-    label: "Hello, world !";
-  }
+	Overlay {
+		hexpand: true;
+		vexpand: true;
+
+		child: Gtk.Picture background {
+			hexpand: true;
+			vexpand: true;
+			content-fit: cover;
+
+			css-classes: [
+				'backgroud',
+			];
+		};
+	}
 }

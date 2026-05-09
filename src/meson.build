@@ -1,1 +1,1 @@
-sources = files('Errors.vala', 'FrostedGreeter.vala', 'MainWindow.vala')
+sources = files('Errors.vala', 'FrostedGreeter.vala', 'MainWindow.vala', 'Configuration.vala')

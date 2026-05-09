@@ -14,6 +14,7 @@ executable(
     'FrostedGreeter',
     sources,
     asresources,
+    resources,
     dependencies: dependencies,
     install : true
 )
