@@ -16,3 +16,7 @@ window {
 .backgroud {
 	animation: scaleOpacityEntering 1s;
 }
+
+.leftPanel {
+	background-image: linear-gradient(90deg, #000000af, #00000000);
+}

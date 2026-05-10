@@ -2,5 +2,7 @@
 <gresources>
 	<gresource prefix="/ui/">
 		<file compressed="true">MainWindow.ui</file>
+		<file compressed="true">MainContainer.ui</file>
+		<file compressed="true">LeftPanel.ui</file>
   </gresource>
 </gresources>

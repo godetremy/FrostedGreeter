@@ -2,6 +2,8 @@ gnome = import('gnome')
 
 srcs_blueprint = files(
   'MainWindow.blp',
+  'LeftPanel.blp',
+  'MainContainer.blp',
 )
 
 blueprints = custom_target('blueprints',

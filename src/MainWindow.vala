@@ -1,10 +1,11 @@
 [GtkTemplate (ui = "/ui/MainWindow.ui")]
 public class MainWindow : Gtk.ApplicationWindow {
-    private Gdk.Rectangle       monitor_geometry;
-    private Configuration		config;
+    private Gdk.Rectangle       			monitor_geometry;
+    private Configuration					config;
 
-    [GtkChild]
-	unowned Gtk.Picture			background;
+    private MainContainer					main_container;
+    [GtkChild] unowned Gtk.Overlay			overlay;
+    [GtkChild] unowned Gtk.Picture			background;
 
     public MainWindow (Gtk.Application app) {
 		Object(application: app);
@@ -20,8 +21,11 @@ public class MainWindow : Gtk.ApplicationWindow {
 		set_default_size (this.monitor_geometry.width, this.monitor_geometry.height);
 
 		this.config = new Configuration();
+		this.main_container = new MainContainer();
 
 		background.set_filename (config.get_background());
+
+		overlay.add_overlay (this.main_container);
 	}
 
 	private Gdk.Rectangle get_default_monitor_geometry() throws MonitorError {

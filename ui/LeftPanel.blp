@@ -1,0 +1,29 @@
+using Gtk 4.0;
+
+template $LeftPanel: Box {
+	width-request: 750;
+	vexpand: true;
+
+	css-classes: [
+		'leftPanel',
+	];
+
+	Box {
+		width-request: 500;
+		margin-start: 30;
+		margin-end: 30;
+		margin-top: 30;
+		margin-bottom: 30;
+		orientation: vertical;
+		vexpand: true;
+
+		Entry username {
+			placeholder-text: _("Username");
+		}
+
+		Entry password {
+			placeholder-text: _("Password");
+			activate => $on_password_activate();
+		}
+	}
+}

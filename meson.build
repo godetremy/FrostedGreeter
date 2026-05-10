@@ -3,7 +3,8 @@ project('FrostedGreeter', ['c', 'vala'],
   default_options : ['warning_level=3'])
 
 dependencies = [
-    dependency('gtk4')
+    dependency('gtk4'),
+    dependency('liblightdm-gobject-1')
 ]
 
 subdir('assets')

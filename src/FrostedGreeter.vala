@@ -6,12 +6,12 @@ public class FrostedGreeter : Gtk.Application {
 	}
 
 	public override void activate () {
-		var css = new Gtk.CssProvider ();
-        css.load_from_resource ("/assets/style.css");
+		this.css = new Gtk.CssProvider ();
+        this.css.load_from_resource ("/assets/style.css");
 
         Gtk.StyleContext.add_provider_for_display (
             Gdk.Display.get_default (),
-            css,
+            this.css,
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         );
 

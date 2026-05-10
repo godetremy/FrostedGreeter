@@ -1,0 +1,18 @@
+using Gtk 4.0;
+
+template $MainContainer: Box {
+	hexpand: true;
+	vexpand: true;
+	homogeneous: false;
+
+	$LeftPanel {}
+
+	// Spacer
+	Box {
+		hexpand: true;
+	}
+
+	Label {
+		label: _("Plugin here");
+	}
+}
