@@ -23,6 +23,8 @@ public class MainWindow : Gtk.ApplicationWindow {
 		this.config = new Configuration();
 		this.main_container = new MainContainer();
 
+		this.set_cursor (new Gdk.Cursor.from_name ("default", null));
+
 		background.set_filename (config.get_background());
 
 		overlay.add_overlay (this.main_container);
