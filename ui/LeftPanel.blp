@@ -8,22 +8,27 @@ template $LeftPanel: Box {
 		'leftPanel',
 	];
 
-	Box {
-		width-request: 500;
-		margin-start: 30;
-		margin-end: 30;
-		margin-top: 30;
-		margin-bottom: 30;
+	Box container {
+		width-request: 400;
 		orientation: vertical;
 		vexpand: true;
 
-		Entry username {
-			placeholder-text: _("Username");
+		Box header {
+			margin-start: 16;
+			margin-end: 16;
+			margin-top: 22;
+			margin-bottom: 22;
 		}
 
-		Entry password {
-			placeholder-text: _("Password");
-			activate => $on_password_activate();
+		Box main {
+			orientation: vertical;
+			margin-start: 30;
+			margin-end: 30;
+			vexpand: true;
+			valign: center;
+			spacing: 30;
 		}
+
+		Box footer {}
 	}
 }

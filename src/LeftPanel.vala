@@ -1,11 +1,37 @@
 [GtkTemplate (ui = "/ui/LeftPanel.ui")]
 public class LeftPanel : Gtk.Box {
-	private LightDM.Greeter			greeter;
-	[GtkChild] unowned Gtk.Entry	username;
-	[GtkChild] unowned Gtk.Entry	password;
+	private LightDM.Greeter				greeter;
+	private LightDM.UserList			userList;
+	unowned GLib.List<LightDM.User>		users;
+
+	private GLib.List<UserItem>			user_items;
+
+	[GtkChild] unowned Gtk.Box			main;
+
+	string								current_auth_password;
+	UserItem							current_auth_item;
 
     construct {
-    	this.greeter = new LightDM.Greeter ();
+        initialize_greeter();
+        initialize_user_list();
+
+        for (int i = 0; i < this.users.length(); i++) {
+        	UserItem user_item = new UserItem (
+         		this.users.nth_data(i),
+           		(i, u, p) => authentificate(i, u, p),
+             	() => close_all_user_items()
+             );
+
+        	if (i == 0)
+       			user_item.set_open(true);
+
+          	user_items.append(user_item);
+          	main.append(user_item);
+        }
+	}
+
+	private void initialize_greeter() {
+		this.greeter = new LightDM.Greeter ();
         try {
             if (!greeter.connect_to_daemon_sync ())
                 error ("Failed to connect to LightDM\n");
@@ -17,10 +43,20 @@ public class LeftPanel : Gtk.Box {
         greeter.authentication_complete.connect(on_lightdm_authentication_complete);
 	}
 
+	private void initialize_user_list() {
+		this.userList = LightDM.UserList.get_instance();
+		unowned var list = this.userList.get_users();
+
+		list.sort((a, b) => {
+            return (int)(a.uid > b.uid ? 1 : a.uid < b.uid ? -1 : 0);
+        });
+        this.users = list;
+	}
+
 	public void on_lightdm_show_prompt(string text, LightDM.PromptType type) {
 		try {
 			if (type == LightDM.PromptType.SECRET)
-				greeter.respond(password.text);
+				greeter.respond(this.current_auth_password);
 		} catch (Error e) {
 			error("Error: %s\n", e.message);
 		}
@@ -35,22 +71,23 @@ public class LeftPanel : Gtk.Box {
 		} catch (Error e) {
 			error("Error: %s\n", e.message);
 		}
-        set_inputs_sensitive(false);
+        this.current_auth_item.set_disabled(false);
         message ("Invalid credentials.");
 	}
 
-	[GtkCallback]
-	public void on_password_activate() {
+	private void authentificate(UserItem item, string username, string password) {
 		try {
-			set_inputs_sensitive(true);
-			greeter.authenticate(username.text);
+			this.current_auth_item = item;
+			this.current_auth_password = password;
+
+			this.current_auth_item.set_disabled(true);
+			greeter.authenticate(username);
 		} catch (Error e) {
 			error (e.message);
 		}
 	}
 
-	private void set_inputs_sensitive(bool sensitive) {
-        this.username.set_sensitive  (!sensitive);
-        this.password.set_sensitive (!sensitive);
-    }
+	private void close_all_user_items() {
+		user_items.foreach((item) => item.set_open(false));
+	}
 }

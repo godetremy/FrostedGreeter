@@ -1,0 +1,77 @@
+using Gtk 4.0;
+
+template $UserItem: Box {
+	orientation: vertical;
+	spacing: 10;
+
+	css-classes: [
+		'userItems',
+	];
+
+	Button {
+		clicked => $on_select_user();
+		has-frame: false;
+
+		Box {
+			orientation: horizontal;
+			spacing: 10;
+
+			Image image {
+				width-request: 30;
+				height-request: 30;
+
+				css-classes: [
+					'userItemsImage',
+				];
+
+				pixel-size: 30;
+			}
+
+			Label username {
+				label: _("User");
+
+				css-classes: [
+					'userItemsUsername',
+				];
+			}
+		}
+	}
+
+	Revealer details {
+		reveal-child: false;
+		transition-type: slide_down;
+		transition-duration: 300;
+		hexpand: true;
+
+		Box {
+			css-classes: [
+				'userItemsInputContainer',
+			];
+
+			Image {
+				pixel-size: 20;
+			}
+
+			Entry password {
+				placeholder-text: _("Password");
+				input-purpose: password;
+				visibility: false;
+				hexpand: true;
+				activate => $on_password_activate();
+
+				css-classes: [
+					'userItemsInputEntry',
+				];
+			}
+
+			Button {
+				has-frame: false;
+				clicked => $on_password_activate();
+
+				Image {
+					pixel-size: 20;
+				}
+			}
+		}
+	}
+}

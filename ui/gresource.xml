@@ -4,5 +4,6 @@
 		<file compressed="true">MainWindow.ui</file>
 		<file compressed="true">MainContainer.ui</file>
 		<file compressed="true">LeftPanel.ui</file>
+		<file compressed="true">UserItem.ui</file>
   </gresource>
 </gresources>

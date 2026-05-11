@@ -9,8 +9,20 @@
 	}
 }
 
+@keyframes translateXOpacityEntering {
+	from {
+		transform: translateX(-30px);
+		opacity: 0;
+	}
+	to {
+		transform: translateX(0px);
+		opacity: 1;
+	}
+}
+
 window {
 	background-color: #000;
+	font-family: "Montserrat", serif;
 }
 
 .background {
@@ -19,4 +31,35 @@ window {
 
 .leftPanel {
 	background-image: linear-gradient(90deg, #000000af, #00000000);
+}
+
+.userItems {
+	animation: translateXOpacityEntering 1s 0.2s forwards;
+	transform: translateX(-50px);
+	opacity: 0;
+}
+
+.userItemsImage {
+	border-radius: 100px;
+	background-color: #f00;
+}
+
+.userItemsUsername {
+	font-size: 18px;
+	color: #ffffff7f;
+}
+
+.userItemsInputContainer {
+	padding: 5px;
+	padding-left: 20px;
+	background-color: #00000099;
+	border-radius: 100px;
+}
+
+.userItemsInputEntry {
+	color: #fff;
+	font-size: 15px;
+	background-color: transparent;
+	border: none;
+	outline: none;
 }
